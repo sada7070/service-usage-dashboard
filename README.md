@@ -156,3 +156,10 @@ next.config.ts                Next.js and Turbopack configuration
 | Restricted environment blocks startup/build | Next.js needs permission to bind its server port and launch build subprocesses. The configured Turbopack worker-thread loader strategy avoids an additional loader socket requirement, but does not eliminate all environment restrictions. |
 
 For a third-party handoff, include the source files, `package.json`, `package-lock.json`, and the separately supplied `service-usage.json`. Do not include `.aws`, credentials, private keys, `.env` files, `node_modules`, or `.next` build artifacts.
+
+## Future improvements
+
+- Fix the top-left logo navigation, update sidebar highlighting when sections change, and make breadcrumb navigation functional.
+- Preserve selected services and dates when refreshing the page or sharing links.
+- Improve handling and reporting of missing, invalid, and inconsistent service data.
+- Deploy the application to a hosted environment with automated deployment.
