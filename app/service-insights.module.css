@@ -1,0 +1,16 @@
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 23px; padding: 20px 23px; }
+.heading { display: flex; align-items: center; gap: 9px; color: #59657b; }
+.heading h2 { font-size: 14px; font-weight: 600; color: var(--foreground); }
+.period { margin-top: 7px; color: #748096; font-size: 11px; line-height: 1.7; }
+.list { list-style: none; display: grid; gap: 10px; padding: 0; margin: 16px 0 0; }
+.list li { border: 1px solid #f0dfb5; border-radius: 7px; background: #fffbf1; padding: 12px 15px; color: #946b25; }
+.list strong { font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.list p { margin-top: 4px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.list small { display: block; margin-top: 4px; font-size: 10px; }
+.empty { margin-top: 14px; color: #59657b; font-size: 12px; }
+.note { color: #748096; font-size: 11px; margin-top: 8px; }
+.method { margin-top: 14px; color: #748096; font-size: 11px; }
+.method summary { cursor: pointer; width: fit-content; }
+.method summary:focus-visible { outline: 3px solid #aab1f2; outline-offset: 4px; }
+.method p { margin-top: 8px; line-height: 1.8; }
+@media (max-width: 720px) { .panel { padding: 18px; } .list p span { display: block; margin-top: 3px; font-size: 11px; } }

@@ -53,6 +53,7 @@ select { appearance: none; max-width: 100%; width: 210px; background: white; bor
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #dce1ea; background: white; border-radius: 7px; padding: 9px 14px; font-size: 11px; font-weight: 500; color: #59647a; }
 .button:hover:not(:disabled) { background: #f0f2f8; border-color: #bbc2d2; }
 .button-primary { color: white; background: var(--accent); border-color: var(--accent); }
+.button-primary:hover:not(:disabled) { color: white; background: #454db9; border-color: #454db9; }
 .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 23px; }
 .metric-card { background: white; border: 1px solid var(--border); border-radius: 9px; padding: 22px 23px 20px; box-shadow: 0 2px 3px #1d264503; }
 .metric-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -125,3 +126,14 @@ select { appearance: none; max-width: 100%; width: 210px; background: white; bor
 .service-table tbody th, .service-table td { font-size: 12px; }
 .metric-detail, .panel-header p, .attention-banner p, .text-link { font-size: 11px; }
 .cell-note, .status-badge, .status-reasons, .table-note { font-size: 10px; }
+
+.date-filter-form { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin: -6px 0 9px; }
+.filter-input-field { display: flex; flex-direction: column; gap: 6px; min-width: 145px; flex: 1; }
+.filter-input-field label { font-size: 11px; font-weight: 500; color: #606c81; }
+.filter-input-field input { width: 100%; min-width: 0; min-height: 40px; padding: 9px 11px; font: inherit; font-size: 12px; border: 1px solid #dce1ea; border-radius: 7px; color: #4c576d; background: white; }
+.filter-input-field input:focus-visible { outline: 3px solid #aab1f2; outline-offset: 3px; }
+.applied-filter-description { margin-bottom: 22px; color: #737d90; font-size: 11px; overflow-wrap: anywhere; }
+.filter-validation-error { border: 1px solid #edcaca; background: #fff5f5; color: #a64242; padding: 13px 16px; border-radius: 7px; font-size: 12px; margin-bottom: 22px; }
+.filter-validation-error button { min-height: auto; text-decoration: underline; font: inherit; color: inherit; border: 0; background: none; padding: 0; }
+@media (max-width: 720px) { .date-filter-form { gap: 10px; } .filter-input-field { flex-basis: calc(50% - 10px); min-width: 0; } }
+@media (max-width: 430px) { .date-filter-form > .button { flex: 1; } }

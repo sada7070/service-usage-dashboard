@@ -1,3 +1,8 @@
+export interface UsageFilters {
+  from?: string;
+  to?: string;
+}
+
 export interface UsageRecord {
   date: string;
   service: string;

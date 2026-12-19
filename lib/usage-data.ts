@@ -1,4 +1,4 @@
-import type { ProcessedRecord, QualityIssue, UsageData, UsageMetrics, UsageRecord } from './usage-types';
+import type { ProcessedRecord, QualityIssue, UsageData, UsageFilters, UsageMetrics, UsageRecord } from './usage-types';
 
 function isRecord(value: unknown): value is UsageRecord {
   if (!value || typeof value !== 'object') return false;
@@ -28,7 +28,19 @@ export function aggregateUsage(records: ProcessedRecord[]): UsageMetrics {
   };
 }
 
-export function processUsage(input: unknown, service?: string): UsageData {
+export function validateUsageFilters(filters: UsageFilters): void {
+  for (const key of ['from', 'to'] as const) {
+    const value = filters[key];
+    if (value !== undefined && (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)
+      || !Number.isFinite(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value)) {
+      throw new Error(`Provide a valid ${key} date in YYYY-MM-DD format.`);
+    }
+  }
+  if (filters.from && filters.to && filters.from > filters.to) throw new Error('Start date must be on or before end date.');
+}
+
+export function processUsage(input: unknown, service?: string, filters: UsageFilters = {}): UsageData {
+  validateUsageFilters(filters);
   if (!Array.isArray(input)) throw new Error('Usage dataset must be an array.');
   const qualityIssues: QualityIssue[] = [];
   const seen = new Map<string, number>();
@@ -48,10 +60,11 @@ export function processUsage(input: unknown, service?: string): UsageData {
     return { ...row, sourceIndex, raw: { ...value }, duplicateOf };
   });
   const services = [...new Set(allRecords.map(r => r.service))].sort();
-  const records = allRecords.filter(r => service === undefined || r.service === service)
+  const records = allRecords.filter(r => (service === undefined || r.service === service)
+    && (!filters.from || r.date >= filters.from) && (!filters.to || r.date <= filters.to))
     .sort((a, b) => a.date.localeCompare(b.date) || a.service.localeCompare(b.service) || a.sourceIndex - b.sourceIndex);
   const dates = [...new Set(records.map(r => r.date))].sort();
-  const serviceSummaries = services.filter(s => service === undefined || s === service).map(s => {
+  const serviceSummaries = [...new Set(records.map(r => r.service))].sort().map(s => {
     const rows = records.filter(r => r.service === s);
     const latest = rows.filter(r => r.p95_ms !== null && r.duplicateOf === null).at(-1);
     return { service: s, ...aggregateUsage(rows), latestP95Ms: latest?.p95_ms ?? null, latestP95Date: latest?.date ?? null };
